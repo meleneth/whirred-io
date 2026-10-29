@@ -1,6 +1,24 @@
 <script setup>
 import TraceExample from '../../../.vitepress/theme/components/TraceExample.vue'
 </script>
+I built this lab to revisit a performance problem I encountered while working on a production identity and access management system. The original architecture had good reasons for existing, but its behavior became increasingly expensive as requests crossed more services and authorization boundaries.
+
+I wanted to reproduce those interactions, understand where the work was actually happening, and measure what changed when retrieval and authorization were redesigned around batches instead of individual records. Rather than rely on recollection or make claims about a system I no longer have access to, I built a standalone implementation with synthetic data, distributed tracing, and enough moving parts to expose the same kinds of problems.
+
+The synthetic dataset is large enough that the authorization path has somethign real to chew on.
+
+
+| Database service | Table                       |   Records |
+| ---------------- | --------------------------- | --------: |
+| account-db       | `accounts`                  |   641,047 |
+| authz-db         | `capability_grants`         | 6,091,487 |
+| group-db         | `groups`                    | 1,122,093 |
+| group-db         | `group_users`               | 1,501,045 |
+| organization-db  | `msp_managed_organizations` |   160,007 |
+| organization-db  | `organizations`             |   447,795 |
+| organization-db  | `organization_accounts`     |   641,047 |
+| user-db          | `users`                     | 1,000,000 |
+
 
 # GraphQL at Scale
 
@@ -28,7 +46,9 @@ account.users.write
 
 Account grants flow downward through a physical `parent_account_id` chain. MSP access adds a second, authorization-only edge: a grant on a provider account or its ancestors can cover accounts in a linked client organization. The provider account never appears in the client's returned account hierarchy. Affiliation alone grants nothing; the actor still needs the relevant ordinary capability.
 
-For the entire application, the only authorization possible is asking Authorization Service for the user's full list of capabilities, then searching the list for a matching capability string.
+Before, the only authorization possible is asking Authorization Service for the user's full list of capabilities in a given Account context, then searching the list for a matching capability string.
+
+After, we added a /can endpoint to Authorization Service that would return true if every Account in a batch had a matching capability for a requesting User.
 
 For a typical application request, this is tractable. The actor operates in one account context, the receiving service knows the records and policy it owns, and Authorization Service evaluates the requested permission. The design is doing useful work: it keeps authorization beside the data being disclosed and preserves service ownership.
 
@@ -136,7 +156,14 @@ The deliberately slow profile used truly serial retrieval and single-scope full-
 
 Cache state is not a footnote. In the optimized trace, “cold” means Redis DB 1 was flushed for account, authorization, group, and organization caches. Rails and PostgreSQL stayed warm, two workload warmups ran before the flush, and Active Record's request query cache remained enabled. 
 
-The large MSP fixtures provide scale context without proving production scalability. A warm GraphQL trace over the 9,999-client fixture returned one page of 200 managed accounts and 200 users in 0.237 seconds; it did not return all 9,999 clients. The repeated September matrix did complete full pagination walks: for 9,999 managed accounts, medians were 5.42 seconds cold and 2.93 seconds warm at batch size 10,000. The 99,999-account observations were 63.44 and 37.40 seconds, but some associated large traces were incomplete because Jaeger's receiver rejected oversized exports. Those are controlled response measurements on a seeded stack, not concurrency, throughput, or production-traffic evidence.
+For a cold, 500 user retrieval against 25 accounts, the numbers are even wilder.
+
+| Profile | Authorization | Parent accounts | Redis | Client time |
+|---|---|---|---|---:|
+| Before | capabilities | serial walk | off | 23.852 s |
+| After | /can | hierarchy API | on, cache flushed | 0.381 s |
+
+That's a 62.5x increase.
 
 ## Composition and execution are different concerns
 
@@ -145,3 +172,7 @@ GraphQL remained useful throughout. It describes the application result and lets
 The failure was not that a graph query existed. The failure was executing a set request as a long sequence of remote object operations, then retrieving broad authorization state to answer narrow yes-or-no questions. Once retrieval, hierarchy resolution, and authorization were expressed in the shapes their owners could evaluate efficiently, GraphQL could continue doing its actual job: composing the result.
 
 That does not mean GraphQL automatically scales. It means the scalability of a composition layer is determined below its syntax—by candidate-set boundaries, network fan-out, authorization semantics, cache scope, data ownership, and whether the traces show the work the code is really doing.
+
+## Conclusion
+
+That's a lot of words for a conclusion that boils down to make sure set operations remain set operations throughout.  If you are interested in even more details, please see the numbered sections of this case study.  Thank you for reading this far.
