@@ -89,17 +89,13 @@ The replacement path asks for a decision about an operation and a bounded candid
 
 Conceptually, the work changed from:
 
-```text
-retrieve candidate resources
-→ each resource checks to see if the requesting user has the correct capability
-```
+**Before: Retrieve capabilities, authorize locally**
 
-to:
+Owning service loads candidate records from its database → retrieves the requesting user's capabilities for each record from Authorization Service → checks authorization locally → returns authorized records.
 
-```text
-retrieve candidate resources
-→ check that the user has the correct capability for all resources
-```
+**After: Authorize the batch remotely**
+
+Owning service loads candidate records from its database → asks Authorization Service to verify all records are authorized for acess in a single batch request → returns authorized records.
 
 ## What the traces establish
 
