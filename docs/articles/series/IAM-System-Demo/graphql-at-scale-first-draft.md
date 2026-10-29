@@ -6,7 +6,9 @@ import TraceExample from '../../../.vitepress/theme/components/TraceExample.vue'
 
 ![Before: 2.240786 seconds and 1,008 spans. After: 0.367791 seconds and 106 spans. Bars show proportional client durations.](/images/graphql-at-scale-before-after.svg)
 
-*One controlled request. The faster path combines changes to retrieval, authorization, and cache configuration; the chart does not isolate their individual effects.*
+*One controlled request. The faster path combines changes to retrieval, authorization, and cache configuration*
+
+There is a lot to cover here.  I'm going to gloss over the details as much as possible to have something actually readable, but I will go into further detail on linked pages for anyone who cares to dive in.
 
 GraphQL was the visible edge of this performance problem, but it was not its cause. The expensive part lived underneath: remote object retrieval, hierarchy traversal, and authorization work repeated once per record. The query language made it easy to ask for a connected result. Whether that query was practical depended on the shape of the computation used to assemble it.
 
@@ -24,9 +26,9 @@ account.users.read
 account.users.write
 ```
 
-The names are deliberately distinct. Permission to read an account is not automatically permission to read its users. Reading a group is another decision. An organization-account relationship can be read through either `organization.read.accounts` on the organization or `account.read` on that account, but either alternative authorizes the relationship row—not every object connected to it.
-
 Account grants flow downward through a physical `parent_account_id` chain. MSP access adds a second, authorization-only edge: a grant on a provider account or its ancestors can cover accounts in a linked client organization. The provider account never appears in the client's returned account hierarchy. Affiliation alone grants nothing; the actor still needs the relevant ordinary capability.
+
+For the entire application, the only authorization possible is asking Authorization Service for the user's full list of capabilities, then searching the list for a matching capability string.
 
 For a typical application request, this is tractable. The actor operates in one account context, the receiving service knows the records and policy it owns, and Authorization Service evaluates the requested permission. The design is doing useful work: it keeps authorization beside the data being disclosed and preserves service ownership.
 
@@ -34,24 +36,40 @@ For a typical application request, this is tractable. The actor operates in one 
 
 A user-management screen is not a typical request. It needs users across many accounts, the groups attached to those users, the account records used to present them, and sometimes account ancestry. Every apparent relationship crosses an HTTP boundary.
 
-ActiveResource makes those remote resources pleasant to use, but it cannot change their cost. `account.parent`, `user.groups`, or an innocent-looking `find` can mean another service request. That service may then fetch the actor's group memberships, resolve account ancestry, discover an MSP provider relationship, query grants, and only then return the record.
+ActiveResource makes remote resources feel like local objects, but the syntax hides a significant amount of work. Accessing `account.parent`, `user.groups`, or calling `find` can trigger an HTTP request to another service. And that request is only the beginning.
 
-The multiplication is more serious than a familiar database N+1. It is closer to:
+The receiving service owns the resource and is responsible for authorizing it **before returning it to the caller**. It retrieves the requested records from the database, then invokes another http request to the authorization service to determine what the actor is permitted to see. That authorization may require resolving the actor's group memberships, traversing account ancestry, discovering MSP provider relationships, and querying grants. Only authorized records make it into the HTTP response.
+
+The calling service receives what looks like an ordinary collection of ActiveResource objects. What it doesn't see is the authorization work already performed on the other side of the HTTP boundary.
+
+Now consider what happens when those returned objects lead to more remote relationships, each requiring another HTTP request and another round of authorization.
+
+The resulting multiplication goes well beyond a database N+1:
 
 ```text
 records
-× remote relationships
+× remote relationship requests
 × authorization lookups
-× hierarchy work
+× hierarchy traversal
 ```
 
-The original object-at-a-time paths were reasonable extensions of code built for one account. The workload changed. Once a page crossed hundreds of account contexts, the unit of work could no longer remain one record.
+Each remote relationship introduces another HTTP request and another authorization boundary. Those checks are necessary: permission to retrieve an account does not imply permission to retrieve its groups. The performance problem arises from how that authorization work is performed, particularly when each record triggers its own capability resolution instead of sharing the work across a batch.
+
+The original object-at-a-time paths were reasonable extensions of code built for one user on one account. The workload changed. Once a page crossed hundreds of account contexts, the unit of work could no longer remain one record.
 
 ## Batching changes the shape of retrieval
 
 The useful optimization was not shaving a few milliseconds from `Account.find`. It was replacing a series of independent questions with one set-shaped question.
 
-Account Service now accepts a set of account IDs. Its hierarchy endpoint resolves multiple roots with a recursive CTE and returns a hierarchy correlated to each requested root. User, Group, and GroupUser searches likewise accept arrays of join keys. GraphQL-Ruby's DataLoader collects field requests, then the sources issue bounded, chunked REST calls. The source still respects pagination and a configured maximum batch size; batching is not permission to construct an unbounded response.
+Previously, retrieving the hierarchy for ten accounts meant ten separate requests to Account Service. Now, we can send all ten account IDs in one request and get their hierarchies back together.
+
+The same approach applies to users, groups, and group memberships. Instead of requesting each relationship individually, we collect the IDs we need and retrieve the corresponding records in batches.
+
+GraphQL-Ruby's DataLoader makes this possible without requiring every field resolver to coordinate with its neighbors. It collects requests for related data, combines them into larger calls, and distributes the results back to the fields that requested them.
+
+Under the hood, Account Service uses a recursive SQL query to retrieve multiple account hierarchies at once, keeping the results associated with their original accounts.
+
+We still enforce pagination and batch-size limits. Batching reduces the number of requests; it doesn't mean asking a service to return everything in one enormous response.
 
 One trace makes the difference concrete. In an October 5 production-stack laboratory run, loading eight account hierarchies individually took 0.577 seconds, made eight top-level requests, and produced 88 traced HTTP client spans plus 144 application SQL spans. Sending the same eight roots to the batch endpoint took 0.097 seconds, made one top-level request, and produced 11 HTTP client spans plus 18 SQL spans. Both returned 172 account rows with the same SHA-256 result hash.
 
@@ -61,7 +79,7 @@ That is not a historical before-and-after measurement of a deployed application.
 
 Batching retrieval revealed the next bad shape. The first authorization interface asked, in effect, “what can this actor do on each of these scopes?” It returned complete capability arrays. The caller then searched those arrays for the one permission required by the operation.
 
-That interface is useful when an application really needs to render every action available to a user. It is wasteful when User Service only needs to know whether 251 candidate accounts permit `account.users.read`.
+That interface is useful when an application really needs to render every action available to a user. It is wasteful when User Management Service only needs to know whether every one of 251 candidate accounts permit `account.read`.
 
 The implementation amplified the mismatch. The batched capability endpoint preserved correct per-target results, but evaluated accounts one at a time internally: hierarchy resolution, provider lookup, membership lookup, and an all-permissions grant query repeated across the candidate set. Faster resource retrieval had exposed authorization as another collection of record-shaped computations.
 
@@ -73,21 +91,15 @@ Conceptually, the work changed from:
 
 ```text
 retrieve candidate resources
-→ retrieve broad capability state for every scope
-→ correlate capabilities with records locally
-```
+→ each resource checks to see if the requesting user has the correct capability
+``
 
 to:
 
 ```text
 retrieve candidate resources
-→ evaluate operation X against those candidates
-→ return correlated decisions or enforce the authorized set
+→ check that the user has the correct capability for all resources
 ```
-
-There are two enforcement forms. Ordinary resource reads are fail-closed: every record returned by a service must satisfy its declared policy, or the batch is rejected. Policies with alternatives—such as an organization-account row readable through its organization or its account—use a per-target decision response so each record can satisfy either branch. The system does not fetch unauthorized records and quietly filter them in GraphQL.
-
-The context boundaries matter as much as the SQL. The real actor ID follows the request from GraphQL to each owning service. Authorization Service uses a narrowly scoped `IAM_SYSTEM_AUTH` identity only to retrieve relationship facts such as memberships and MSP provider links. It uses `IAM_SYSTEM` for allowlisted internal hierarchy reads while evaluating the stored actor. Neither identity turns the original actor request into an unrestricted resource read.
 
 ## What the traces establish
 
@@ -125,13 +137,10 @@ The deliberately slow profile used truly serial retrieval and single-scope full-
 
 <TraceExample id="msp10-all-users-fast-cold" description="The byte-identical 106-span response through batched retrieval and targeted, set-shaped authorization, measured after the scoped Redis flush." />
 
-These exports deliberately omit outbound HTTP client spans, generic authorization wrappers, and GraphQL lifecycle spans. Trace-context propagation still attaches each receiving-service API span to the caller's active request, DataLoader batch, or retained authorization boundary. The smaller trace is therefore evidence about the recorded application work under the same reduced instrumentation, not a count of every runtime event.
 
-Cache state is not a footnote. In the optimized trace, “cold” means Redis DB 1 was flushed for account, authorization, group, and organization caches. Rails and PostgreSQL stayed warm, two workload warmups ran before the flush, and Active Record's request query cache remained enabled. The request still executed 26 Redis pipelines containing 161 commands as misses were read and results written. A warm result proves cache reuse, not uncached speed: for the wide organization workload, a separate pair measured 1.313 seconds cold and 0.975 seconds warm.
+Cache state is not a footnote. In the optimized trace, “cold” means Redis DB 1 was flushed for account, authorization, group, and organization caches. Rails and PostgreSQL stayed warm, two workload warmups ran before the flush, and Active Record's request query cache remained enabled. 
 
 The large MSP fixtures provide scale context without proving production scalability. A warm GraphQL trace over the 9,999-client fixture returned one page of 200 managed accounts and 200 users in 0.237 seconds; it did not return all 9,999 clients. The repeated September matrix did complete full pagination walks: for 9,999 managed accounts, medians were 5.42 seconds cold and 2.93 seconds warm at batch size 10,000. The 99,999-account observations were 63.44 and 37.40 seconds, but some associated large traces were incomplete because Jaeger's receiver rejected oversized exports. Those are controlled response measurements on a seeded stack, not concurrency, throughput, or production-traffic evidence.
-
-Correctness is also bounded by what was tested. The selected traces compare every returned identity against deterministic fixtures, and focused audits cover direct grants, inherited grants, sibling denials, unrelated MSPs, mixed batches, and cache modes. They do not certify the system. This demo trusts caller-supplied actor and internal identity headers; production authentication and signed service identity are outside it. Its benchmark data is fixed, and a general write, revocation, and coordinated cache-invalidation protocol is also outside the project.
 
 ## Composition and execution are different concerns
 
