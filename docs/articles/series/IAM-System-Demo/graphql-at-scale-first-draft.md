@@ -92,7 +92,7 @@ Conceptually, the work changed from:
 ```text
 retrieve candidate resources
 → each resource checks to see if the requesting user has the correct capability
-``
+```
 
 to:
 
