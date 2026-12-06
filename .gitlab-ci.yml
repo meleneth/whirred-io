@@ -27,6 +27,7 @@ build_whirred:
       /kaniko/executor \
         --context "$CI_PROJECT_DIR" \
         --dockerfile "$CI_PROJECT_DIR/Dockerfile" \
+        --build-arg "NODE_EXTRA_CA_CERTS=$WHIRRED_CA_CERT" \
         --registry-certificate "registry.deva.station=$WHIRRED_CA_CERT" \
         --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" \
         --destination "$WHIRRED_IMAGE:$CI_COMMIT_SHA"

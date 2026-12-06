@@ -1,6 +1,7 @@
 FROM node:20-trixie AS build
 WORKDIR /app
 
+ARG NODE_EXTRA_CA_CERTS
 COPY package*.json ./
 RUN npm ci
 
