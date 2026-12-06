@@ -3,7 +3,7 @@ WORKDIR /app
 
 ARG NODE_EXTRA_CA_CERTS
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --include=dev
 
 COPY . .
 RUN npm run docs:build
