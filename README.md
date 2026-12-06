@@ -33,8 +33,11 @@ SHA, and rolls out that image by digest to `default/whirred`. The job checks
 the home page and project catalog over HTTPS after the rollout.
 
 The runner uses two protected project variables. `WHIRRED_CA_CERT` is a file
-variable containing the Devastation root CA. `WHIRRED_KUBECONFIG_B64` is a masked
-variable containing a single-line base64 kubeconfig for
+variable containing the Devastation root CA for the npm cache and image
+registry. After a Devastation CA rotation, refresh it with the current root
+certificate from `/usr/local/share/ca-certificates/devastation-root-ca.crt` on
+the Devastation host. `WHIRRED_KUBECONFIG_B64` is a masked variable containing a
+single-line base64 kubeconfig for
 `https://devastation-control-plane:6443`. The kubeconfig uses the cluster CA
 and the `default/whirred-ci` service account from
 `deploy/whirred-ci-rbac.yaml`. To rotate the credential, recreate the
