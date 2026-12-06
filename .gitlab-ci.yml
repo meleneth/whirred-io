@@ -1,0 +1,68 @@
+stages:
+  - build
+  - deploy
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+
+default:
+  tags:
+    - devastation
+  image:
+    name: alpine/k8s:1.30.14
+    entrypoint: [""]
+
+variables:
+  GIT_STRATEGY: clone
+  WHIRRED_IMAGE: registry.deva.station/meleneth/whirred-io
+
+build_whirred:
+  stage: build
+  image:
+    name: ghcr.io/osscontainertools/kaniko:v1.25.0-debug
+    entrypoint: [""]
+  script:
+    - |
+      /kaniko/executor \
+        --context "$CI_PROJECT_DIR" \
+        --dockerfile "$CI_PROJECT_DIR/Dockerfile" \
+        --registry-certificate "registry.deva.station=$WHIRRED_CA_CERT" \
+        --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" \
+        --destination "$WHIRRED_IMAGE:$CI_COMMIT_SHA"
+
+deploy_whirred:
+  stage: deploy
+  environment:
+    name: devastation
+    url: https://whirred.deva.station
+  resource_group: whirred-devastation
+  script:
+    - |
+      set -eu
+      test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
+      test -z "$(git status --porcelain)"
+
+      digest=$(curl --fail --silent --show-error --head \
+        --cacert "$WHIRRED_CA_CERT" \
+        --header 'Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
+        --output /dev/null --write-out '%header{docker-content-digest}' \
+        "https://registry.deva.station/v2/meleneth/whirred-io/manifests/$CI_COMMIT_SHA")
+      printf '%s\n' "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$'
+
+      : "${WHIRRED_KUBECONFIG_B64:?Configure the protected Whirred kubeconfig variable}"
+      KUBECONFIG=$(mktemp)
+      export KUBECONFIG
+      trap 'rm -f "$KUBECONFIG"' EXIT
+      printf '%s' "$WHIRRED_KUBECONFIG_B64" | base64 -d > "$KUBECONFIG"
+
+      image="$WHIRRED_IMAGE@$digest"
+      kubectl -n default set image deployment/whirred "whirred=$image"
+      kubectl -n default rollout status deployment/whirred --timeout=180s
+      test "$(kubectl -n default get deployment/whirred -o jsonpath='{.spec.template.spec.containers[?(@.name=="whirred")].image}')" = "$image"
+
+      for path in / /projects/; do
+        curl --fail --silent --show-error --retry 5 --max-time 15 \
+          --cacert "$WHIRRED_CA_CERT" --output /dev/null \
+          "https://whirred.deva.station$path"
+      done

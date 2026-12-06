@@ -25,6 +25,25 @@ npm run docker:run
 
 Then open http://localhost:8080.
 
+## Devastation deployment
+
+A push to the protected default branch on Devastation GitLab builds the
+Dockerfile on the `devastation` runner, pushes an image tagged with the commit
+SHA, and rolls out that image by digest to `default/whirred`. The job checks
+the home page and project catalog over HTTPS after the rollout.
+
+The runner uses two protected project variables. `WHIRRED_CA_CERT` is a file
+variable containing the Devastation root CA. `WHIRRED_KUBECONFIG_B64` is a masked
+variable containing a single-line base64 kubeconfig for
+`https://devastation-control-plane:6443`. The kubeconfig uses the cluster CA
+and the `default/whirred-ci` service account from
+`deploy/whirred-ci-rbac.yaml`. To rotate the credential, recreate the
+`whirred-ci-gitlab` Secret and update the protected kubeconfig variable.
+
+The cluster's Terraform configuration still specifies the original untagged
+image. If Terraform reapplies that image, rerun the deployment for the desired
+GitLab revision.
+
 ## Devcontainer
 
 Open this folder in VS Code and run "Dev Containers: Reopen in Container".
