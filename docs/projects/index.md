@@ -12,7 +12,9 @@ A working catalog of software projects, experiments and planned tools. This is a
 
 ## Development infrastructure
 
-- [Manyfold](/projects/manyfold) — Declarative offline asset compilation for C++ games.
+- [Manyfold](/projects/manyfold) — Declarative offline asset compilation and Git-backed asset package management for C++ games.
+- [Manyfold Chibi Fantasy](/projects/manyfold-chibi-fantasy) — Modular fantasy characters, equipment and skeletal animation.
+- [Manyfold Fantasy Environments](/projects/manyfold-fantasy-environments) — Reusable scenery props and ground material.
 - [Marlinspike](/projects/marlinspike) — C++20 WebAssembly UI library.
 - [Storyteller](/projects/storyteller) — Deterministic AST-aware Git history curation.
 - [Scruffy Lives](/projects/scruffy) — Ruby tooling for structural C++ maintenance.
