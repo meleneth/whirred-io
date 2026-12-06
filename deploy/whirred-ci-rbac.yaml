@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: whirred-ci
+  namespace: default
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: whirred-ci
+  namespace: default
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["whirred"]
+    verbs: ["get", "list", "watch", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: whirred-ci
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: whirred-ci
+    namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: whirred-ci
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: whirred-ci-gitlab
+  namespace: default
+  annotations:
+    kubernetes.io/service-account.name: whirred-ci
+type: kubernetes.io/service-account-token
