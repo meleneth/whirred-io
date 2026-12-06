@@ -3,7 +3,8 @@ WORKDIR /app
 
 ARG NODE_EXTRA_CA_CERTS
 COPY package*.json ./
-RUN npm ci --include=dev
+# npm can exit successfully after an incomplete install.
+RUN npm ci --include=dev && test -x node_modules/.bin/vitepress
 
 COPY . .
 RUN npm run docs:build
