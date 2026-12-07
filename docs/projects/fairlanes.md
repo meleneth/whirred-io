@@ -6,6 +6,18 @@ Fairlanes is a C++20 fantasy autobattler about developing autonomous adventuring
 
 The interesting question is not simply whether a party wins. It is what the party learns, how its members develop, and what the player can change to make the next expedition more successful.
 
+## Turning mechanics into a game
+
+The major progression effort before the Android work was a shift from building individual mechanics to composing them into a coherent gameplay journey. Skills, equipment, monster behavior, status effects, recruitment and the economy already supplied the ingredients; the Origin progression work began giving them a meaningful order, purpose and relationship.
+
+The early Woodland and Plains encounters are designed as lessons rather than merely increasing stat checks. Woodland introduces single opponents, mixed-speed groups and heavy hitters. Floor seven introduces the Antler Stag as a teacher of Brace; floor eight presents direct physical attacks against which that skill can be used. Floor nine opens Plains, where a guaranteed cape reward makes visiting another biome worthwhile. Later, the Bristle Boar demonstrates projectile Cover, and Woodland's floor-50 Honey Badger introduces a different problem: periodic Dire Bleed bypasses the protection offered by Brace.
+
+Crucially, learning a skill does not make it an obligatory upgrade. In the documented floor-ten experiment, two offensive characters won all eight seeds, while replacing one character's attack with Brace won only two. Brace mitigates individual hits, but sacrificing half the party's damage can extend the fight enough to make the overall outcome worse. That is an example of the game producing strategic tradeoffs from interacting mechanics, rather than declaring a prescribed solution.
+
+The larger progression design connects those encounter lessons to recruitment, character development, equipment acquisition, cross-biome exploration, farming and production. The aim is a world in which the player can respond to a difficulty by changing strategy, learning from another creature, developing equipment or redirecting a party's activity, rather than simply waiting for bigger numbers.
+
+The early authored encounters and their regression baselines are documented in the [Origin Woodland progression slice](https://github.com/meleneth/fairlanes/blob/main/docs/origin-woodland-slice.md). The five towers have playable generated fallback patterns, but a complete handcrafted teaching and balance progression remains ongoing design work.
+
 ## Characters learn from the world
 
 Fairlanes is classless by design. A character's role emerges from their level, equipment, armor affinity, learned skills, equipped skills, and combat strategy rather than a predetermined class or recruitment origin.
