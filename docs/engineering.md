@@ -40,6 +40,12 @@ A tool can supply a capability without becoming the authority over its consumers
 - [Feral](/projects/feral): project generation and extension while preserving native build contracts.
 - [Project ecosystem](/projects/ecosystem): extracting asset compilation and reusable artwork from game-specific semantics.
 
+## Authority and lifecycle as explicit concepts
+
+[Moonshot OS](/projects/moonshot-os) explores typed capabilities and suspended invocations at the operating-system level. [Coelacanth](/projects/coelacanth) explores explicit networked server and room lifecycles through state machines. Both offer different contexts for thinking about ownership and events.
+
+[Blackbeard and Rackam](/projects/blackbeard-rackam) preserve older investigations into multipart data grouping, integrity checking, persistence and scripting interfaces.
+
 ## Further reading
 
 The [article index](/articles/) follows individual investigations in more depth. The [project catalog](/projects/) includes experiments and unfinished tools as well as implemented systems.
