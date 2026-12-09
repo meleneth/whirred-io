@@ -1,14 +1,17 @@
-::: info LLM disclosure
-I used heavy LLM assistance and generation in creating this site, while maintaining strict editorial control. Publishing a piece is my stamp of approval: I consider it worth other people seeing, and I take responsibility for what appears here.
+# Software engineering, from systems to tools
+
+I'm Mel, a senior software engineer focused on backend systems, distributed architecture, performance and developer infrastructure. I build systems to investigate how they behave under load, and tools that make the next system easier to build correctly.
+
+## Start here
+
+- [Distributed IAM at scale](/articles/series/IAM-System-Demo/iam-system-demo-from-scaffold-to-scale): a distributed authorization laboratory, from scaffolding to performance investigation.
+- [GraphQL at scale](/articles/series/IAM-System-Demo/graphql-at-scale-first-draft): batching, authorization boundaries and eliminating unnecessary work.
+- [Database design and telemetry](/articles/syracuse-database-doesnt-have-to-look-like-data): storage structures shaped by access patterns rather than incoming data.
+- [Fairlanes](/projects/fairlanes): deterministic C++ simulation, regression experiments and independent presentation clients.
+- [Development infrastructure](/projects/): reusable asset compilation, structural build editing and project lifecycle tooling.
+
+[Browse all articles](/articles/) · [Browse all projects](/projects/) · [GitHub](https://github.com/meleneth)
+
+::: info Editorial and LLM disclosure
+This site is a working portfolio. Drafts are publicly visible but have not received my final editorial approval. I use extensive LLM assistance in producing the site while retaining editorial control. A Published designation is my stamp of approval: I consider the piece worth sharing and take responsibility for it.
 :::
-
-## Projects
-
-[Browse the project catalog](/projects/), including games, development infrastructure and applications.
-
-## Latest articles
-
-- [Replacing a Python Service with Go, One Request at a Time](/articles/strangler-fig-demo)
-- [GraphQL at Scale](/articles/series/IAM-System-Demo/graphql-at-scale-first-draft)
-
-<!--@include: ./articles/series/IAM-System-Demo/iam-system-demo-from-scaffold-to-scale.md-->
