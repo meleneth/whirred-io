@@ -1,13 +1,17 @@
 # Storyteller
 
-Deterministic AST-aware Git history curation.
+Git is very good at remembering what happened. That doesn't mean the resulting history is particularly good at explaining what happened.
 
-## Technical overview
+When an implementation takes several exploratory turns, the chronological sequence can obscure the architectural discoveries. A useful history might instead introduce an abstraction, demonstrate why it exists, and then show the changes it makes possible.
 
-Structural change analysis and reviewable history transformations, gated on passing tests and preserving the original final tree.
+Storyteller explores whether we can curate that history using structural change analysis rather than just rearranging text diffs.
 
-## Status and source
+## The interesting constraint
 
-Development project. See the [repository](https://github.com/meleneth/storyteller) for current implementation, build instructions and limitations.
+This isn't an invitation to invent a prettier past. Transformations must preserve the final tree, be reviewable, and be gated on passing tests. I don't want a beautiful sequence of commits that never actually worked.
 
-[All projects](/projects/)
+The research question is whether AST-level changes can help distinguish an architectural transformation from a bug fix or an incidental edit, and whether that information can make a complicated development history easier to understand.
+
+Storyteller is a development project, not a finished history-rewriting appliance.
+
+[Repository](https://github.com/meleneth/storyteller) · [All projects](/projects/)
