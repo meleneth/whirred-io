@@ -16,7 +16,7 @@ Engineering notes, experiments and things learned while building software.
 
 ## When a solution becomes a tool
 
-[Manyfold](/projects/manyfold) grew out of a game's asset pipeline. [Cast](/projects/cmake-ast) makes structural CMake edits possible without treating build files as text templates. [Feral](/projects/feral) builds on that capability to generate and extend projects without becoming a build-time dependency.
+[Mobilis](/projects/mobilis) generates entire observable multi-service systems from a Ruby DSL, making distributed-system experiments practical. [Manyfold](/projects/manyfold) grew out of a game's asset pipeline. [Cast](/projects/cmake-ast) makes structural CMake edits possible without treating build files as text templates. [Feral](/projects/feral) builds on that capability to generate and extend projects without becoming a build-time dependency.
 
 [Explore how the projects fit together](/projects/ecosystem).
 
