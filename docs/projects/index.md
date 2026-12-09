@@ -31,7 +31,8 @@ A working catalog of software projects, experiments and planned tools. This is a
 - [Manyfold Chibi Fantasy](/projects/manyfold-chibi-fantasy) — Modular fantasy characters, equipment and skeletal animation.
 - [Manyfold Fantasy Environments](/projects/manyfold-fantasy-environments) — Reusable scenery props and ground material.
 - [Manyfold Fantasy Creatures](/projects/manyfold-fantasy-creatures) — Modular creatures with transitive character asset dependencies.
-- [Marlinspike](/projects/marlinspike) — C++20 WebAssembly UI library.
+- [Marlinspike](/projects/marlinspike) — Vue-inspired reactive components, typed stores and direct DOM rendering in C++20/WebAssembly.
+- [Pyspire](/projects/pyspire) — Python animation framework for programmatic technical explanations.
 - [Storyteller](/projects/storyteller) — Deterministic AST-aware Git history curation.
 - [Scruffy Lives](/projects/scruffy) — Ruby tooling for structural C++ maintenance.
 - [Feral](/projects/feral) — Native project lifecycle tooling for C++, Ruby, Python and Vue (early implementation).
