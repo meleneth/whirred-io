@@ -46,6 +46,12 @@ A tool can supply a capability without becoming the authority over its consumers
 
 [Blackbeard and Rackam](/projects/blackbeard-rackam) preserve older investigations into multipart data grouping, integrity checking, persistence and scripting interfaces.
 
+## Compiling interfaces and explanations
+
+[Marlinspike](/projects/marlinspike) investigates Vue-inspired components and application stores in C++20/WebAssembly. Typed signals, generated bindings and explicit mount lifetimes update the browser DOM without a virtual DOM.
+
+[Pyspire](/projects/pyspire) approaches visual communication as an animation program: reusable primitives and timed events express how compilation proceeds or how requests move through distributed systems.
+
 ## Further reading
 
 The [article index](/articles/) follows individual investigations in more depth. The [project catalog](/projects/) includes experiments and unfinished tools as well as implemented systems.
