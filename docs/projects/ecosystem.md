@@ -19,6 +19,10 @@ flowchart TD
 - [Chibi Fantasy](/projects/manyfold-chibi-fantasy), [Fantasy Environments](/projects/manyfold-fantasy-environments) and [Fantasy Creatures](/projects/manyfold-fantasy-creatures) separate reusable artwork from game-specific composition. The creature package references shared character assets.
 - [Feral](/projects/feral) uses [Cast](/projects/cmake-ast) to make structural changes to build files. Generated projects retain their native build contracts and do not need either tool to build.
 
+## Distributed-system laboratories
+
+[Mobilis](/projects/mobilis) generates multi-service application scaffolds, connection affordances, runtime environments and observability infrastructure. Its executable demonstrations include an IAM-oriented Rails system, an HTTP migration experiment and an Airflow pipeline. This provides a way to construct systems together with the instrumentation needed to investigate them.
+
 ## Related engineering investigations
 
 The [distributed IAM laboratory](/articles/series/IAM-System-Demo/iam-system-demo-from-scaffold-to-scale) examines service boundaries and performance under load. The [Syracuse database design article](/articles/syracuse-database-doesnt-have-to-look-like-data) examines storage representation and access patterns. These are independent investigations, not dependencies of the game tooling.
