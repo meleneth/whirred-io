@@ -23,6 +23,12 @@ flowchart TD
 
 [Mobilis](/projects/mobilis) generates multi-service application scaffolds, connection affordances, runtime environments and observability infrastructure. Its executable demonstrations include an IAM-oriented Rails system, an HTTP migration experiment and an Airflow pipeline. This provides a way to construct systems together with the instrumentation needed to investigate them.
 
+## Other system-building threads
+
+[Devastation](/projects/devastation) supplies a reproducible local infrastructure environment; the site itself documents a deployment workflow using it. Mobilis documents Kubernetes deployment to that environment.
+
+[MNBME](/projects/mnbme) became a Mobilis Rack and observability demonstration. [Coelacanth](/projects/coelacanth) is an earlier investigation of explicit state machines and networked game-server lifecycles, worth reading alongside Fairlanes without implying a code dependency.
+
 ## Related engineering investigations
 
 The [distributed IAM laboratory](/articles/series/IAM-System-Demo/iam-system-demo-from-scaffold-to-scale) examines service boundaries and performance under load. The [Syracuse database design article](/articles/syracuse-database-doesnt-have-to-look-like-data) examines storage representation and access patterns. These are independent investigations, not dependencies of the game tooling.
