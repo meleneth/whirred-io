@@ -1,10 +1,16 @@
 # Blackbeard and Rackam
 
-Two historical C++ Usenet projects, with source history extending back to at least 2006 for Blackbeard and 2016 for Rackam.
+Imagine being handed millions of individual message headers and being asked to reconstruct the files, and then the collections of files, that people intended to publish. There is no authoritative directory tree. A subject line is not a schema. Pieces can be missing, interleaved with unrelated posts, or arrive before you know which collection they belong to.
+
+That was the fascinating problem behind Blackbeard and, later, Rackam. The job wasn't merely downloading from Usenet. It was reconstructing a useful model of what was available from a vast stream of incomplete evidence.
 
 ## Blackbeard
 
-Blackbeard's history documents large newsgroup header updates, grouping multipart posts, persistent group state, integrity checking with MD5 and PAR2 metadata, and a searchable web interface. The development history includes explicit investigations of splitter performance and recovery when loading previously saved groups.
+The really fun discovery was that the data contained clues at different levels of certainty. One splitter tries to infer recurring subject-line patterns by normalizing numbers and quoted filenames. Another takes advantage of PAR2 recovery metadata: a small recovery file can reveal the filenames and hashes of an entire collection. Suddenly the program has evidence about files it hasn't even finished discovering yet.
+
+The [filename splitter](https://github.com/meleneth/blackbeard/blob/HEAD/src/base/post_set_splitter_filenamematch.cpp) tracks unclaimed files by poster, reconciles them with newly discovered collections, and associates subsequent articles with those files. It also exploits locality by checking the last file and collection first, and periodically discards old working state. The cleanup interval in the source is five million headers. That gives a sense of the scale the design was contemplating, rather than a measured throughput claim.
+
+This is an incremental data reconstruction problem, with heuristic inference, stronger evidence arriving asynchronously, persistent state, integrity checking and a very real cost to searching the wrong data structure. And this was work dating back to 2006. The searchable web interface was the visible result; the machinery underneath was the interesting bit.
 
 - [Splitter performance changes](https://github.com/meleneth/blackbeard/commit/bdaa7fbdaf7164971de5155dcddf25ce4ec0491f)
 - [File integrity checking](https://github.com/meleneth/blackbeard/commit/8633a9da2cf715374183ab6bc34fa8058103c16b)
