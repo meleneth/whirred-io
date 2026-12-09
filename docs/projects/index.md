@@ -12,6 +12,17 @@ A working catalog of software projects, experiments and planned tools. This is a
 - [Dross Engine](/projects/dross-engine) — Deterministic hex-grid RPG simulation engine.
 - [Teenyverse](/projects/teenyverse) — SDL3/WebGPU portability laboratory.
 
+## Systems and infrastructure
+
+- [Moonshot OS](/projects/moonshot-os) — Capability-oriented freestanding x86-64 operating system experiment.
+- [Devastation](/projects/devastation) — Reproducible local-first development infrastructure.
+
+## Historical projects
+
+- [Blackbeard and Rackam](/projects/blackbeard-rackam) — C++ Usenet applications and their evolution across a decade.
+- [Coelacanth](/projects/coelacanth) — Networked game server lifecycle state machines and event dispatch.
+- [MNBME](/projects/mnbme) — Distributed MMORPG workload simulation.
+
 ## Development infrastructure
 
 - [Mobilis](/projects/mobilis) — Ruby DSL for generating observable multi-service systems and their runtime environments.
@@ -30,6 +41,9 @@ A working catalog of software projects, experiments and planned tools. This is a
 - [Faultline](/projects/faultline) — Controllable distributed-systems test subject.
 
 ## Applications and libraries
+
+- [Melstars](/projects/melstars-boot-animation) — Native Plymouth animation and SDL3 previewer sharing a C effects library.
+
 
 - [Meldritch](/projects/meldritch) — Programmable environment for constructing musical machines.
 - [Orinoco](/projects/orinoco) — Streamer tooling and workflow experiments.
