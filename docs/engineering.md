@@ -20,6 +20,10 @@ A convenient input format need not be an efficient or correct storage format. Th
 - [Syracuse III](/articles/syracuse-iii): historical replay, independent import and compaction pressure, and the distinction between delivered and retained observations.
 - [Manyfold](/projects/manyfold): source artwork and declarations become typed, immutable cooked assets; dependency resolution and compilation belong to the build rather than the game runtime.
 
+## Making distributed systems practical to investigate
+
+[Mobilis](/projects/mobilis) generates service source, dependency wiring, orchestration and observability together. Its executable demonstrations include multi-service IAM, HTTP service migration and Airflow, so the infrastructure required to study a system does not have to be assembled anew for every experiment.
+
 ## Making behavior reproducible
 
 How do you distinguish an unexpected result from a correctness failure?
