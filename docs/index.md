@@ -10,6 +10,15 @@ I'm Mel, a senior software engineer focused on backend systems, distributed arch
 - [Fairlanes](/projects/fairlanes): deterministic C++ simulation, regression experiments and independent presentation clients.
 - [Development infrastructure](/projects/ecosystem): reusable asset compilation, structural build editing and project lifecycle tooling.
 
+## Measured engineering results
+
+| Investigation | Recorded result |
+| --- | --- |
+| [IAM: 500-user retrieval](/articles/series/IAM-System-Demo/graphql-at-scale-first-draft) | 23.852 s to 0.381 s client time (approximately 62.6× faster) |
+| [IAM: targeted authorization](/articles/series/IAM-System-Demo/graphql-at-scale-first-draft#what-the-traces-establish) | 18,406 to 560 trace spans in the 5,020-user fixture, Redis disabled |
+
+These are synthetic laboratory workloads, not production service-level claims. The first comparison changes retrieval, authorization and cache configuration together; see the case study for conditions and limitations.
+
 ## Engineering investigations in progress
 
 Syracuse III revisits telemetry ingestion and historical compaction using a generated six-month dataset. The recorded development run imported 85.7 million observations across 1,024 simulated inverters and drained the raw compaction backlog. A dedicated case study and reproducible benchmark evidence remain to be assembled.
