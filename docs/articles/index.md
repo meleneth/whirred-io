@@ -39,6 +39,10 @@ Supporting notes about the tooling and implementation affordances that made the 
 - [Devcontainers for Local Distributed Systems](/articles/series/IAM-System-Demo/devcontainers-for-local-distributed-systems)
 - [Foreman for Local Process Orchestration](/articles/series/IAM-System-Demo/foreman-for-local-process-orchestration)
 
+## Data engineering
+
+- [Syracuse III: historical telemetry ingestion and compaction](/articles/syracuse-iii) (working case study)
+
 ## Engineering Essays
 
 Standalone engineering arguments that do not depend on the IAM case study.
