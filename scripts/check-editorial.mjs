@@ -11,12 +11,14 @@ function walk(dir) {
     return entry.isDirectory() ? walk(path) : path.endsWith('.md') ? [path] : []
   })
 }
-const pages = walk(root)
+const pages = walk(root).sort()
+const inventory = []
 for (const path of pages) {
   const source = readFileSync(path, 'utf8').replace(/^\uFEFF/, '')
   const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
-  if (!frontmatter) continue
-  const entries = [...frontmatter[1].matchAll(/^editorialStatus[ \t]*:[ \t]*(.*)$/gm)]
+  const entries = [...(frontmatter?.[1] ?? '').matchAll(/^editorialStatus[ \t]*:[ \t]*(.*)$/gm)]
+  const status = entries[0]?.[1].trim().replace(/^['"]|['"]$/g, '') ?? 'draft'
+  inventory.push({ path: relative(root,path), status })
   if (entries.length > 1) errors.push(relative(root,path) + ': duplicate editorialStatus')
   for (const [, raw] of entries) {
     const value = raw.trim()
@@ -25,11 +27,31 @@ for (const path of pages) {
   }
 }
 const config = readFileSync(join(root,'.vitepress/config.ts'),'utf8')
+const navigation = new Set()
 for (const [, link] of config.matchAll(/\blink:\s*['"](\/[^'"]*)['"]/g)) {
   const route = link.split(/[?#]/)[0]
+  navigation.add(route)
   const base = resolve(root, '.' + route)
   const candidates = route.endsWith('/') ? [join(base,'index.md')] : [base + '.md', join(base,'index.md')]
   if (!candidates.some(existsSync)) errors.push('Navigation target missing: ' + link)
+}
+// Keep catalog and sidebar coverage aligned without coupling authored prose
+// to the presentation configuration.
+for (const section of ['articles', 'projects']) {
+  const index = readFileSync(join(root, section, 'index.md'), 'utf8')
+  const links = new Set([...index.matchAll(/\]\((\/[^)#?]+)(?:#[^)]*)?\)/g)].map(match => match[1]))
+  for (const route of navigation) {
+    if (route.startsWith('/' + section + '/') && route !== '/' + section + '/' && !links.has(route))
+      errors.push(section + '/index.md: navigation route not listed: ' + route)
+  }
+  for (const route of links) {
+    if (route.startsWith('/' + section + '/') && route !== '/' + section + '/' && !navigation.has(route))
+      errors.push(section + '/index.md: catalog route not in navigation: ' + route)
+  }
+}
+if (process.argv.includes('--report')) {
+  for (const item of inventory) console.log(item.status.padEnd(10) + ' ' + item.path)
+  console.log(inventory.filter(item => item.status === 'published').length + ' published / ' + inventory.length + ' Markdown files')
 }
 if (errors.length) {
   for (const error of errors) console.error(error)
