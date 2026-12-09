@@ -1,6 +1,8 @@
 # Marlinspike: Vue-inspired interfaces in C++ and WebAssembly
 
-What would a Vue-like component and reactivity model look like if application state, behavior and lifecycle were expressed in C++20?
+I like Vue's approach to building interfaces. I also like C++'s approach to ownership, types and lifetime. The browser has a perfectly good DOM of its own. What happens if we take all three seriously and see how much of a Vue-style development experience we can reconstruct in C++20?
+
+The interesting bits are precisely where the languages disagree: who owns a component, what happens to a pending update when it dies, and how much the compiler can know about a binding before the application ever runs.
 
 Marlinspike compiles single-file components into native C++ and scoped CSS, then builds browser applications with Emscripten. It does not require a virtual DOM, JavaScript application framework or runtime Ruby. JavaScript glue still mediates browser integration; the DOM is the browser's DOM.
 
@@ -24,7 +26,7 @@ Marlinspike compiles single-file components into native C++ and scoped CSS, then
 
 The model exposes typed signals and ordinary C++ methods. The compiler emits bindings and component lifecycle code, and CMake tracks generated C++ and CSS artifacts. Unsupported template constructs fail generation instead of being silently ignored.
 
-## Reactivity without a virtual DOM
+## Who owns the button when the component dies?
 
 Signals invalidate specific bindings. A mount-scoped update queue coalesces writes into a browser microtask, reads the latest state and cancels pending updates during teardown.
 
