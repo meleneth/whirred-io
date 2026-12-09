@@ -9,7 +9,8 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs --host 0.0.0.0",
     "docker:build": "docker build --network host -t whirred-io:latest .",
-    "docker:run": "docker run --rm -p 8080:80 whirred-io:latest"
+    "docker:run": "docker run --rm -p 8080:80 whirred-io:latest",
+    "docs:check": "node scripts/check-editorial.mjs && npm run docs:build"
   },
   "keywords": [
     "vitepress",
