@@ -57,7 +57,9 @@ Repository resolution belongs to the build, not the game runtime.
 - [Manyfold Chibi Fantasy](/projects/manyfold-chibi-fantasy): character construction kit with reusable skeletal animation.
 - [Manyfold Fantasy Environments](/projects/manyfold-fantasy-environments): scenery primitives and ground material.
 
-Both originated in [Fairlanes](/projects/fairlanes), which now consumes both through a committed lockfile and a local battlefield asset closure. Separating reusable content from game-specific composition makes future games consumers of the same art and toolchain rather than owners of copied asset pipelines.
+The character and environment packages originated in [Fairlanes](/projects/fairlanes), which now consumes both through a committed lockfile and a local battlefield asset closure. Separating reusable content from game-specific composition makes future games consumers of the same art and toolchain rather than owners of copied asset pipelines.
+
+A third package, [Manyfold Fantasy Creatures](/projects/manyfold-fantasy-creatures), uses shared character meshes through a transitive dependency on Chibi Fantasy.
 
 ## Status and source
 
