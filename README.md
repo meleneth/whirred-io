@@ -51,3 +51,17 @@ GitLab revision.
 
 Open this folder in VS Code and run "Dev Containers: Reopen in Container".
 The container installs dependencies on create and forwards port 5173 for VitePress.
+
+## Editorial workflow
+
+Public availability is independent of editorial approval. Documentation pages default to Draft, including pages without frontmatter. Only the following explicit page metadata grants Published status:
+
+```yaml
+---
+editorialStatus: published
+---
+```
+
+Do not set this during automated content updates. Editorial approval is a separate human decision. Project implementation status is independent of editorial status.
+
+Before deployment, run `npm run docs:build` and preview the generated site. Check local search, article navigation, project links, Mermaid diagrams, and Draft/Published badges during client-side navigation.
