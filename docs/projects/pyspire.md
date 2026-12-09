@@ -1,6 +1,6 @@
 # Pyspire
 
-A Python animation framework for frame-centric creation. Pyspire explores how to describe an explanation as a program, rather than manually editing every visual transition.
+I wanted to explain how software works through animation, and I wanted to write those animations as programs. Pyspire grew out of that idea. But the most interesting thing it taught me wasn't about animation at all. It was about what an LLM could do with a language it had never been taught to use.
 
 ## Animating engineering concepts
 
@@ -16,9 +16,11 @@ The change is confined to the scene script, `cmake_animation/cmake_grinding.py`.
 
 No new rendering primitive or animation-engine mechanism was needed in that commit. The scene is assembled from the existing vocabulary of sprites, bumps, sweeps, timed events and completion callbacks. Those primitives carry the mechanics; the script expresses the choreography.
 
-That is the profound part: the difficult work of designing the abstractions had already been done, and the remaining work had become composition. The same small vocabulary could express a substantially more elaborate sequence without requiring another round of infrastructure development. The commit is a concrete example of why building the right primitives can change the difficulty of the problem itself.
+Here's why that commit matters to me: Pyspire was my own little animation vocabulary, not an established framework with a mountain of tutorials and Stack Overflow answers. The LLM was given the ingredients and an unfinished scene. It then composed those ingredients into the rest of the owl.
 
-The scene is a visual metaphor for compilation, not a literal trace of compiler execution. The commit demonstrates the expressiveness of the animation API, not the accuracy of every detail of the metaphor.
+Writing familiar Python is one thing. Figuring out how to use a newly invented API to express a complicated sequence of events is another. The interesting capability here is transferring knowledge to a problem for which there is no ready-made recipe. I couldn't inspect the model's training corpus, but I could inspect the code it produced, and the result was a working composition in the vocabulary we had just created.
+
+That changed what I thought was worth attempting with LLMs. Instead of restricting them to well-trodden frameworks, why not build abstractions that make entirely new problems approachable? The animation is a visual metaphor for compilation, not a literal compiler trace, but the experiment in composition is very real.
 
 ## Executable examples and authored explanations
 
