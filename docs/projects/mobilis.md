@@ -1,6 +1,10 @@
 # Mobilis
 
-A Ruby DSL for generating multi-service systems, including application source, service connections, Docker Compose environments and optional Kubernetes resources.
+What if setting up a distributed system were cheap enough that you could do it just to answer a question?
+
+I wanted to be able to explore an architectural idea without spending the first afternoon persuading a collection of services, databases, queues and instrumentation to talk to one another. Not a mock of a distributed system, either. An actual system, with real requests and real traces and all the delightful opportunities for things to go wrong.
+
+Mobilis is a Ruby DSL for generating those systems, including application source, service connections, Docker Compose environments and optional Kubernetes resources. The IAM laboratory and strangler-fig experiments are particularly good examples of why this is useful: the generator makes the laboratory affordable, and the laboratory makes the engineering questions answerable.
 
 ## Generate the system, not just the services
 
@@ -12,7 +16,7 @@ Its connection affordances include generated service URLs, filtered Rails endpoi
 
 Mobilis can generate an observability stack with OpenTelemetry Collector, Jaeger, Prometheus, Grafana, Loki and Alloy. Instrumentation is part of the system description rather than a separate exercise performed after the application exists.
 
-This makes it possible to construct experiments that include the machinery necessary to understand their behavior.
+The payoff is that I can ask a question about a GraphQL authorization path, build a system in which that question matters, and follow the actual requests through the services. Then I can change the architecture and look again. Observability is the microscope, not an optional accessory.
 
 ## Executable investigations
 
