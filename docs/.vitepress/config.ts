@@ -21,6 +21,7 @@ const config = defineConfig({
         aside: false,
         search: { provider: 'local' },
         nav: [
+            { text: 'Engineering', link: '/engineering' },
             { text: 'Articles', link: '/articles/' },
             { text: 'Projects', link: '/projects/' },
             { text: 'Ecosystem', link: '/projects/ecosystem' }
