@@ -3,7 +3,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 
 const config = defineConfig({
     title: 'whirred.io',
-    description: 'Engineering notes, product updates, and technical deep dives.',
+    description: 'Engineering notes, experiments, and discoveries from building software.',
     lang: 'en-US',
     cleanUrls: true,
     appearance: 'dark',
@@ -21,7 +21,7 @@ const config = defineConfig({
         aside: false,
         search: { provider: 'local' },
         nav: [
-            { text: 'Engineering', link: '/engineering' },
+            { text: 'Topics', link: '/engineering' },
             { text: 'Articles', link: '/articles/' },
             { text: 'Projects', link: '/projects/' },
             { text: 'Ecosystem', link: '/projects/ecosystem' }
