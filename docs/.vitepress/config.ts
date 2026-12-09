@@ -19,6 +19,7 @@ const config = defineConfig({
     themeConfig: {
         siteTitle: 'whirred.io',
         aside: false,
+        search: { provider: 'local' },
         nav: [
             { text: 'Articles', link: '/articles/' },
             { text: 'Projects', link: '/projects/' },
@@ -31,11 +32,12 @@ const config = defineConfig({
                 { text: "Development infrastructure", collapsed: false, items: [{ text: "Manyfold", link: '/projects/manyfold' }, { text: "Manyfold Chibi Fantasy", link: '/projects/manyfold-chibi-fantasy' }, { text: "Manyfold Fantasy Environments", link: '/projects/manyfold-fantasy-environments' }, { text: "Manyfold Fantasy Creatures", link: '/projects/manyfold-fantasy-creatures' }, { text: "Marlinspike", link: '/projects/marlinspike' }, { text: "Storyteller", link: '/projects/storyteller' }, { text: "Scruffy Lives", link: '/projects/scruffy' }, { text: "Feral", link: '/projects/feral' }, { text: "CMake::AST (Cast)", link: '/projects/cmake-ast' }, { text: "Devknife", link: '/projects/devknife' }, { text: "SMLmaker", link: '/projects/smlmaker' }, { text: "Faultline", link: '/projects/faultline' }] },
                 { text: "Applications and libraries", collapsed: false, items: [{ text: "Meldritch", link: '/projects/meldritch' }, { text: "Orinoco", link: '/projects/orinoco' }, { text: "Gremlin", link: '/projects/gremlin' }, { text: "Rubellum", link: '/projects/rubellum' }, { text: "Datawires", link: '/projects/datawires' }, { text: "RetroUI Rails", link: '/projects/retroui-rails' }, { text: "RetroUI Marlinspike", link: '/projects/retroui-marlinspike' }] }
             ],
-            '/': [
+            '/articles/': [
             {
                 text: 'Articles',
                 items: [
                     { text: 'All Articles', link: '/articles/' },
+                    { text: 'GraphQL at Scale', link: '/articles/series/IAM-System-Demo/graphql-at-scale-first-draft' },
                     {
                         text: 'Migration Demos',
                         items: [
