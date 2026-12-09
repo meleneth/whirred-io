@@ -1,6 +1,10 @@
 # Manyfold
 
-Declarative offline asset compilation and Git-backed asset package management for C++ games. Linux-native authoring and compilation, with Linux and Android runtime targets.
+This started with a fairly ordinary irritation: why was my game doing work at runtime that I could do once at build time? It escalated into an asset compiler, and then into something considerably more fun: what if game artwork could be a dependency, in much the same way a library is?
+
+The idea of reusable packages of creative material, inspired by Strudel, made the next step irresistible. Rather than inventing a hypothetical ecosystem, I started taking apart my own games. Fairlanes became both the first customer and a source of reusable character, creature and environment packages.
+
+Manyfold is the result: declarative offline asset compilation and Git-backed asset packages, with Linux-native tooling and Linux and Android runtime targets.
 
 ## Author once, cook for the target
 
