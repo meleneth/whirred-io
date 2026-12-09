@@ -1,6 +1,8 @@
 # Coelacanth
 
-A historical networked game and state-machine experiment. The repository describes an archived implementation updated to Boost.Ext SML with eventpp-backed variant dispatch.
+The interesting part of a multiplayer game server isn't necessarily the game. Consider the life of a room server: it needs to be discovered, become available, communicate its health, and eventually disappear without leaving the rest of the system confused about its existence.
+
+Coelacanth explores expressing those lifecycles as explicit state machines rather than scattering the rules across network callbacks and flags. The archived implementation was later updated to Boost.Ext SML with eventpp-backed variant dispatch. It's an earlier exploration of ideas that show up again in Fairlanes, in a rather different problem domain.
 
 Its design notes explore room-server lifecycles, protocol generation, central dispatch and heartbeat-based server management. These notes distinguish intended behavior from demonstrated implementation; the complete multi-server design has not been verified here.
 
