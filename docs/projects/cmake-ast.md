@@ -1,13 +1,15 @@
 # CMake::AST (Cast)
 
-Proposed Ruby CMake parsing, construction and transformation library.
+Ruby library for lossless CMake syntax parsing, construction and structural transformation.
 
 ## Technical overview
 
-The intended foundation for structural build migrations: lossless syntax handling, typed command helpers and verification against CMake.
+Cast preserves whitespace, comments, argument spelling and nested control-flow structure. Node-identity edits and typed argument helpers support narrowly scoped, validated build-file transformations. Its regression corpus covers 33 files from eight projects.
+
+Static source inspection is separate from configured build inspection through the CMake File API. CMake remains the evaluator; Cast does not pretend to resolve arbitrary dynamic expressions or conditional target declarations.
 
 ## Status and source
 
-Planned project. A public source repository has not been verified.
+Implemented and used by [Feral](/projects/feral). Full grammar coverage and semantic analysis remain incomplete.
 
-[All projects](/projects/)
+[Repository](https://github.com/meleneth/cast) · [All projects](/projects/)
