@@ -38,6 +38,7 @@ const config = defineConfig({
                 text: 'Articles',
                 items: [
                     { text: 'All Articles', link: '/articles/' },
+                    { text: 'Syracuse III', link: '/articles/syracuse-iii' },
                     { text: 'GraphQL at Scale', link: '/articles/series/IAM-System-Demo/graphql-at-scale-first-draft' },
                     {
                         text: 'Migration Demos',
