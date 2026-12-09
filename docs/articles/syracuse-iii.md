@@ -59,4 +59,4 @@ The delivered and historical counts differ by 61,119. An empty backlog is not by
 - Storage footprint, WAL behavior and query correctness checks.
 - Trace or dashboard evidence of the bottlenecks and the changes that resolved them.
 
-[Original Syracuse design](/articles/syracuse-database-doesnt-have-to-look-like-data) · [Engineering evidence](/engineering)
+[Original Syracuse design](/articles/syracuse-database-doesnt-have-to-look-like-data) · [Engineering topics](/engineering)
