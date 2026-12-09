@@ -8,7 +8,11 @@ I'm Mel, a senior software engineer focused on backend systems, distributed arch
 - [GraphQL at scale](/articles/series/IAM-System-Demo/graphql-at-scale-first-draft): batching, authorization boundaries and eliminating unnecessary work.
 - [Database design and telemetry](/articles/syracuse-database-doesnt-have-to-look-like-data): storage structures shaped by access patterns rather than incoming data.
 - [Fairlanes](/projects/fairlanes): deterministic C++ simulation, regression experiments and independent presentation clients.
-- [Development infrastructure](/projects/): reusable asset compilation, structural build editing and project lifecycle tooling.
+- [Development infrastructure](/projects/ecosystem): reusable asset compilation, structural build editing and project lifecycle tooling.
+
+## Engineering investigations in progress
+
+Syracuse III revisits telemetry ingestion and historical compaction using a generated six-month dataset. The recorded development run imported 85.7 million observations across 1,024 simulated inverters and drained the raw compaction backlog. A dedicated case study and reproducible benchmark evidence remain to be assembled.
 
 [Browse all articles](/articles/) · [Browse all projects](/projects/) · [GitHub](https://github.com/meleneth)
 
