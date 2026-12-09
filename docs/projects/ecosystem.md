@@ -19,8 +19,8 @@ flowchart TD
 - [Chibi Fantasy](/projects/manyfold-chibi-fantasy), [Fantasy Environments](/projects/manyfold-fantasy-environments) and [Fantasy Creatures](/projects/manyfold-fantasy-creatures) separate reusable artwork from game-specific composition. The creature package references shared character assets.
 - [Feral](/projects/feral) uses [Cast](/projects/cmake-ast) to make structural changes to build files. Generated projects retain their native build contracts and do not need either tool to build.
 
-## Engineering evidence beyond the dependency graph
+## Related engineering investigations
 
 The [distributed IAM laboratory](/articles/series/IAM-System-Demo/iam-system-demo-from-scaffold-to-scale) examines service boundaries and performance under load. The [Syracuse database design article](/articles/syracuse-database-doesnt-have-to-look-like-data) examines storage representation and access patterns. These are independent investigations, not dependencies of the game tooling.
 
-[Browse the full project catalog](/projects/)
+[Explore engineering topics](/engineering) · [Browse the full project catalog](/projects/)
