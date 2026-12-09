@@ -1,0 +1,26 @@
+# How the projects fit together
+
+Several projects here began as solutions to problems encountered in other projects. Extracting a reusable capability makes its contract explicit and gives subsequent consumers a smaller problem to solve.
+
+## Implemented relationships
+
+Arrows point from a consumer to a dependency, not from a project to its historical origin.
+
+```mermaid
+flowchart TD
+    Feral --> Cast["CMake::AST (Cast)"]
+    Fairlanes --> Manyfold
+    Fairlanes --> Chibi["Manyfold Chibi Fantasy"]
+    Fairlanes --> Environments["Manyfold Fantasy Environments"]
+    Creatures["Manyfold Fantasy Creatures"] --> Chibi
+```
+
+- [Fairlanes](/projects/fairlanes) motivated the extraction of [Manyfold](/projects/manyfold), which compiles artwork and animations ahead of time. The game retains ownership of simulation and presentation policy.
+- [Chibi Fantasy](/projects/manyfold-chibi-fantasy), [Fantasy Environments](/projects/manyfold-fantasy-environments) and [Fantasy Creatures](/projects/manyfold-fantasy-creatures) separate reusable artwork from game-specific composition. The creature package references shared character assets.
+- [Feral](/projects/feral) uses [Cast](/projects/cmake-ast) to make structural changes to build files. Generated projects retain their native build contracts and do not need either tool to build.
+
+## Engineering evidence beyond the dependency graph
+
+The [distributed IAM laboratory](/articles/series/IAM-System-Demo/iam-system-demo-from-scaffold-to-scale) examines service boundaries and performance under load. The [Syracuse database design article](/articles/syracuse-database-doesnt-have-to-look-like-data) examines storage representation and access patterns. These are independent investigations, not dependencies of the game tooling.
+
+[Browse the full project catalog](/projects/)
