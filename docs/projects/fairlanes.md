@@ -4,7 +4,9 @@ One day, a Field Mouse thumped me. That part is still true.
 
 Fairlanes is a C++20 fantasy autobattler about developing autonomous adventuring parties. Characters learn from the creatures they fight, acquire and specialize equipment, explore increasingly difficult towers, and participate in a shared production economy. What began as a Progress Quest-like terminal experiment has grown into a game with a substantial simulation engine, a deterministic combat research environment, and graphical clients for desktop and Android.
 
-The interesting question is not simply whether a party wins. It is what the party learns, how its members develop, and what the player can change to make the next expedition more successful.
+The Field Mouse is a useful reminder of what makes this project fun: I can write the rules of a world and still be surprised by what happens in it. I don't want to script every interesting outcome. I want to give the creatures and adventurers enough interesting things to do that the outcomes become worth watching.
+
+That also makes designing the game a rather different problem from implementing its engine. Having a pile of perfectly functional mechanics doesn't mean you have a game. The fun begins when they start making demands of one another.
 
 ## Turning mechanics into a game
 
@@ -12,7 +14,7 @@ The major progression effort before the Android work was a shift from building i
 
 The early Woodland and Plains encounters are designed as lessons rather than merely increasing stat checks. Woodland introduces single opponents, mixed-speed groups and heavy hitters. Floor seven introduces the Antler Stag as a teacher of Brace; floor eight presents direct physical attacks against which that skill can be used. Floor nine opens Plains, where a guaranteed cape reward makes visiting another biome worthwhile. Later, the Bristle Boar demonstrates projectile Cover, and Woodland's floor-50 Honey Badger introduces a different problem: periodic Dire Bleed bypasses the protection offered by Brace.
 
-Crucially, learning a skill does not make it an obligatory upgrade. In the documented floor-ten experiment, two offensive characters won all eight seeds, while replacing one character's attack with Brace won only two. Brace mitigates individual hits, but sacrificing half the party's damage can extend the fight enough to make the overall outcome worse. That is an example of the game producing strategic tradeoffs from interacting mechanics, rather than declaring a prescribed solution.
+Here's a lovely little trap for a game designer: teaching the player a defensive skill does not mean equipping it is a good idea. In the documented floor-ten experiment, two offensive characters won all eight seeds, while replacing one character's attack with Brace won only two. Brace mitigates individual hits, but sacrificing half the party's damage can extend the fight enough to make the overall outcome worse. That is an example of the game producing strategic tradeoffs from interacting mechanics, rather than declaring a prescribed solution.
 
 The larger progression design connects those encounter lessons to recruitment, character development, equipment acquisition, cross-biome exploration, farming and production. The aim is a world in which the player can respond to a difficulty by changing strategy, learning from another creature, developing equipment or redirecting a party's activity, rather than simply waiting for bigger numbers.
 
