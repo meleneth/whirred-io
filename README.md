@@ -64,4 +64,4 @@ editorialStatus: published
 
 Do not set this during automated content updates. Editorial approval is a separate human decision. Project implementation status is independent of editorial status.
 
-Before deployment, run `npm run docs:build` and preview the generated site. Check local search, article navigation, project links, Mermaid diagrams, and Draft/Published badges during client-side navigation.
+Before deployment, run `npm run docs:check` and preview the generated site. This runs a dependency-free check of explicit editorial status values and literal local navigation targets, followed by VitePress's build-time dead-link checks. It does not verify external links, fragment anchors, rendered layout or arbitrary YAML syntax. Check local search, article navigation, project links, Mermaid diagrams, and Draft/Published badges during client-side navigation.
