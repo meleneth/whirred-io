@@ -1,6 +1,10 @@
 # Feral
 
-Convention-driven project lifecycle tooling for C++, Ruby, Python and Vue.
+Starting a new C++ project ought to be the exciting part. Instead, there is a familiar pile of decisions about builds, dependencies, tests and target platforms waiting before the first interesting line of code. I wanted something closer to the experience of starting a Rails application, without surrendering control of the native build.
+
+Naturally, editing existing CMake projects properly meant needing a CMake syntax tree. That turned into a whole separate library, Cast. Sometimes the most interesting thing about building a tool is the tool you discover you need along the way.
+
+Feral brings those pieces together as project lifecycle tooling for C++, Ruby, Python and Vue.
 
 ## Technical overview
 
