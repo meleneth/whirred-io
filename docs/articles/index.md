@@ -1,6 +1,6 @@
 # Articles
 
-These are working technical notes and case studies. Drafts are visible for inspection; only an explicit Published badge indicates editorial approval.
+Technical notes, experiments and case studies. For connections between investigations, see [Engineering topics](/engineering). Drafts remain visible while the work develops; only an explicit Published badge indicates editorial approval.
 
 ## Recommended starting points
 
@@ -13,7 +13,7 @@ These are working technical notes and case studies. Drafts are visible for inspe
 
 ## GraphQL Auth Explosion Case Study
 
-The main spine: what went wrong in a distributed IAM-style system, why authorization checks multiplied, and how the implementation changed under real load.
+The main spine: what went wrong in a distributed IAM-style system, why authorization checks multiplied, and how the implementation changed under synthetic load.
 
 - [Start Here: From Scaffold to Scale](/articles/series/IAM-System-Demo/iam-system-demo-from-scaffold-to-scale)
 - [Series Home](/articles/series/IAM-System-Demo/iam-system-demo)
