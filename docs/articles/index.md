@@ -1,5 +1,12 @@
 # Articles
 
+These are working technical notes and case studies. Drafts are visible for inspection; only an explicit Published badge indicates editorial approval.
+
+## Recommended starting points
+
+- [GraphQL at Scale](/articles/series/IAM-System-Demo/graphql-at-scale-first-draft): measured request behavior, retrieval and authorization redesign.
+- [The Database Doesn't Have to Look Like the Data](/articles/syracuse-database-doesnt-have-to-look-like-data): explicit measurement identity and database-side reconstruction.
+
 ## Migration Demos
 
 - [Replacing a Python Service with Go, One Request at a Time](/articles/strangler-fig-demo)
@@ -37,3 +44,5 @@ Standalone engineering arguments that do not depend on the IAM case study.
 
 - [Finer Points of Exception Handling](/articles/finer-points-exception-handling)
 - [The Database Doesn't Have to Look Like the Data](/articles/syracuse-database-doesnt-have-to-look-like-data)
+
+- [Future explorations in the IAM laboratory](/articles/series/IAM-System-Demo/graphql-auth-explosion-future-explorations)
