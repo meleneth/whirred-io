@@ -1,33 +1,41 @@
-# Engineering evidence
+# Engineering topics
 
-A reading guide to concrete implementations, experiments and documented tradeoffs. These are portfolio projects and laboratory results, not claims about production workloads or completed product readiness.
+A reading guide organized around questions that recur across these projects. Follow the investigations that interest you; each takes a different approach to making software behavior explicit, measurable or easier to change.
 
-## Distributed systems and backend engineering
+## Keeping set operations as set operations
 
-| Capability | Evidence | What to inspect |
-| --- | --- | --- |
-| Service boundaries and authorization | [IAM case study](/articles/series/IAM-System-Demo/graphql-at-scale-first-draft) | Owning-service retrieval, targeted authorization, exact response comparisons and distributed traces |
-| SQL and hierarchy traversal | [Recursive SQL](/articles/series/IAM-System-Demo/graphql-auth-explosion-part-1-cte) | Replacing remote hierarchy walks with set-shaped queries |
-| Caching | [Redis cache per service](/articles/series/IAM-System-Demo/graphql-auth-explosion-part-4-redis-cache-per-service) | Cache ownership and measurement conditions |
-| Incremental migration | [Python to Go](/articles/strangler-fig-demo) | Strangler-fig migration across a service boundary |
-| Telemetry and data modeling | [Syracuse](/articles/syracuse-database-doesnt-have-to-look-like-data), [Syracuse III](/articles/syracuse-iii) | Measurement identity, database-side pivoting and historical backfill |
+A distributed system can turn one logical query into thousands of remote operations. Where does that expansion happen, and which service actually owns the work?
 
-## Correctness and architecture
+- [GraphQL at Scale](/articles/series/IAM-System-Demo/graphql-at-scale-first-draft): compare traces of broad capability retrieval against targeted authorization, and examine the difference between composing a result and executing the work beneath it.
+- [Recursive SQL](/articles/series/IAM-System-Demo/graphql-auth-explosion-part-1-cte): replace repeated hierarchy traversal with a set-shaped database operation.
+- [Redis cache per service](/articles/series/IAM-System-Demo/graphql-auth-explosion-part-4-redis-cache-per-service): explore cache ownership and its effect on the request path.
 
-| Capability | Evidence | What to inspect |
-| --- | --- | --- |
-| Deterministic execution | [Fairlanes](/projects/fairlanes) | Independent simulation clock, replay and seeded regression experiments |
-| Structural transformations | [Cast](/projects/cmake-ast) | Lossless syntax handling, node-identity edits, corpus tests and configured graph verification |
-| Reproducible asset builds | [Manyfold](/projects/manyfold) | Typed dependencies, revision locks, native cooking and immutable embedded assets |
-| Developer infrastructure | [Feral](/projects/feral) | Native build contracts, structural generators and language-specific adapters |
+In one separate 5,020-user laboratory fixture, changing the authorization path reduced trace spans from 18,406 to 560 with Redis disabled. The linked case study establishes the conditions and limits of that comparison.
 
-## Quantitative evidence
+## Separating representations from interfaces
 
-- IAM: 23.852 s to 0.381 s client latency on a 500-user retrieval, with multiple architecture and cache changes combined.
-- IAM: 18,406 to 560 spans on the separate 5,020-user fixture with Redis disabled.
-- Syracuse III: 85.7 million delivered observations and an empty raw backlog in a recorded historical backfill; full count reconciliation remains outstanding.
-- Cast: regression corpus documented as 33 files across eight projects.
+A convenient input format need not be an efficient or correct storage format. The same principle applies to databases, assets and compiled programs.
 
-Follow the linked work for context and limitations. A measurement is not a general performance guarantee, and a test corpus is not a claim of complete coverage.
+- [Syracuse](/articles/syracuse-database-doesnt-have-to-look-like-data): explicit measurement identity, narrow observations and database-side reconstruction of wide results.
+- [Syracuse III](/articles/syracuse-iii): historical replay, independent import and compaction pressure, and the distinction between delivered and retained observations.
+- [Manyfold](/projects/manyfold): source artwork and declarations become typed, immutable cooked assets; dependency resolution and compilation belong to the build rather than the game runtime.
 
-[Project ecosystem](/projects/ecosystem) · [All articles](/articles/) · [All projects](/projects/)
+## Making behavior reproducible
+
+How do you distinguish an unexpected result from a correctness failure?
+
+[Fairlanes](/projects/fairlanes) separates simulation time from presentation pacing. Seeded encounters, deterministic replay and paired experiments make it possible to investigate combat behavior without tying the answer to a rendered frame or a particular play session.
+
+[Cast](/projects/cmake-ast) approaches a related problem from another direction: lossless source round trips and structural edits can be checked independently of CMake's evaluated build graph.
+
+## Changing software without taking ownership of everything
+
+A tool can supply a capability without becoming the authority over its consumers.
+
+- [Python to Go](/articles/strangler-fig-demo): incremental replacement across an existing service boundary.
+- [Feral](/projects/feral): project generation and extension while preserving native build contracts.
+- [Project ecosystem](/projects/ecosystem): extracting asset compilation and reusable artwork from game-specific semantics.
+
+## Further reading
+
+The [article index](/articles/) follows individual investigations in more depth. The [project catalog](/projects/) includes experiments and unfinished tools as well as implemented systems.
