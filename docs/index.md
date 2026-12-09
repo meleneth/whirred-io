@@ -2,6 +2,8 @@
 
 I'm Mel, a senior software engineer focused on backend systems, distributed architecture, performance and developer infrastructure. I build systems to investigate how they behave under load, and tools that make the next system easier to build correctly.
 
+[Engineering evidence by capability](/engineering)
+
 ## Start here
 
 - [Distributed IAM at scale](/articles/series/IAM-System-Demo/iam-system-demo-from-scaffold-to-scale): a distributed authorization laboratory, from scaffolding to performance investigation.
@@ -21,7 +23,7 @@ These are synthetic laboratory workloads, not production service-level claims. T
 
 ## Engineering investigations in progress
 
-Syracuse III revisits telemetry ingestion and historical compaction using a generated six-month dataset. The recorded development run imported 85.7 million observations across 1,024 simulated inverters and drained the raw compaction backlog. A dedicated case study and reproducible benchmark evidence remain to be assembled.
+[Syracuse III](/articles/syracuse-iii) revisits telemetry ingestion and historical compaction using a generated six-month dataset. The recorded development run imported 85.7 million observations across 1,024 simulated inverters and drained the raw compaction backlog. The working case-study scaffold records the workload and identifies the evidence still required.
 
 [Browse all articles](/articles/) · [Browse all projects](/projects/) · [GitHub](https://github.com/meleneth)
 
