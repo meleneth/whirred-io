@@ -25,6 +25,7 @@ The main spine: what went wrong in a distributed IAM-style system, why authoriza
 - [Part 5: Smart APIs](/articles/series/IAM-System-Demo/graphql-auth-explosion-part-5-smart-apis)
 - [Part 6: GraphQL and Dataloader](/articles/series/IAM-System-Demo/graphql-auth-explosion-part-6-graphql-and-dataloader)
 - [Conclusion: Architecture Is Throughput](/articles/series/IAM-System-Demo/graphql-auth-explosion-conclusion)
+- [Future explorations](/articles/series/IAM-System-Demo/graphql-auth-explosion-future-explorations)
 
 ## Developer Affordances
 
@@ -44,5 +45,3 @@ Standalone engineering arguments that do not depend on the IAM case study.
 
 - [Finer Points of Exception Handling](/articles/finer-points-exception-handling)
 - [The Database Doesn't Have to Look Like the Data](/articles/syracuse-database-doesnt-have-to-look-like-data)
-
-- [Future explorations in the IAM laboratory](/articles/series/IAM-System-Demo/graphql-auth-explosion-future-explorations)
