@@ -1,6 +1,8 @@
 # How the projects fit together
 
-Several projects here began as solutions to problems encountered in other projects. Extracting a reusable capability makes its contract explicit and gives subsequent consumers a smaller problem to solve.
+One of my favorite things about building software is when a problem stops belonging to the project that introduced it. A game needs an asset compiler; the compiler makes reusable artwork practical; a project generator needs to understand build files, so it acquires a parser. Each extraction makes the next experiment a little cheaper.
+
+The interesting thing isn't the number of repositories. It's what becomes possible when the pieces can be used independently.
 
 ## Implemented relationships
 
